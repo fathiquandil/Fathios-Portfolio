@@ -1,26 +1,183 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+html[data-theme="cosmic-slate"] {
+  --os-bg: #040712;
+  --os-bg-elevated: #0a1024;
+  --os-surface: rgba(9, 15, 34, 0.8);
+  --os-surface-strong: rgba(8, 13, 28, 0.94);
+  --os-border: rgba(34, 211, 238, 0.24);
+  --os-border-active: rgba(34, 211, 238, 0.55);
+  --os-accent: #22d3ee;
+  --os-accent-secondary: #22ff88;
+  --os-accent-purple: #a855f7;
+  --os-text: #e2e8f0;
+  --os-text-muted: #94a3b8;
+  --os-glow: rgba(34, 211, 238, 0.16);
+}
+
+html[data-theme="aurora-mint"] {
+  --os-bg: #030e10;
+  --os-bg-elevated: #07191d;
+  --os-surface: rgba(6, 22, 26, 0.82);
+  --os-surface-strong: rgba(5, 18, 22, 0.94);
+  --os-border: rgba(16, 245, 160, 0.26);
+  --os-border-active: rgba(16, 245, 160, 0.6);
+  --os-accent: #10f5a0;
+  --os-accent-secondary: #38bdf8;
+  --os-accent-purple: #c084fc;
+  --os-text: #ecfdf5;
+  --os-text-muted: #99c2bd;
+  --os-glow: rgba(16, 245, 160, 0.16);
+}
+
+html[data-theme="matrix-terminal"] {
+  --os-bg: #020804;
+  --os-bg-elevated: #051309;
+  --os-surface: rgba(4, 16, 8, 0.84);
+  --os-surface-strong: rgba(3, 12, 6, 0.95);
+  --os-border: rgba(34, 255, 102, 0.28);
+  --os-border-active: rgba(34, 255, 102, 0.65);
+  --os-accent: #22ff66;
+  --os-accent-secondary: #22d3ee;
+  --os-accent-purple: #a855f7;
+  --os-text: #dcfce7;
+  --os-text-muted: #86efac;
+  --os-glow: rgba(34, 255, 102, 0.18);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--os-bg);
+  --color-foreground: var(--os-text);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--os-bg);
+  color: var(--os-text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.os-glass {
+  background: var(--os-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--os-border);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 24px var(--os-glow);
+}
+
+/* .os-glass-active {
+  border-color: var(--os-border-active);
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.68), 0 0 30px var(--os-glow);
+} */
+ .os-grid-overlay {
+  background-color: var(--os-bg);
+
+  background-image:
+    radial-gradient(
+      ellipse at 80% 15%,
+      rgba(34, 211, 238, 0.10),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 15% 75%,
+      rgba(16, 185, 129, 0.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(168, 85, 247, 0.035),
+      transparent 55%
+    ),
+    linear-gradient(
+      to right,
+      rgba(148, 163, 184, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(148, 163, 184, 0.045) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    auto,
+    auto,
+    auto,
+    42px 42px,
+    42px 42px;
+}
+
+.os-grid-overlay {
+  background-image: linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.os-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--os-accent);
+}
+
+@keyframes blink-cursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-terminal-cursor {
+  animation: blink-cursor 1s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-terminal-cursor {
+    animation: none;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    overflow: visible !important;
+  }
 }
